@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Generador de cajas de croquetas</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin:40px;
+}
+
+select,button{
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+td{
+border:2px solid black;
+width:120px;
+height:60px;
+font-size:18px;
+}
+
+.print{
+margin-top:20px;
+}
+
+@media print{
+button, select, h2{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Generador de cajas de croquetas</h2>
+
+<label>Pack:</label>
+<select id="pack">
+<option value="6">Pack 6</option>
+<option value="12">Pack 12</option>
+</select>
+
+<br>
+
+<label>Selecciona sabores:</label><br>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<select class="sabor">
+<option>Jamón</option>
+<option>Pollo</option>
+<option>Queso</option>
+<option>Bacalao</option>
+<option>Setas</option>
+<option>Carrillera</option>
+<option>Gambas</option>
+</select>
+
+<br>
+
+<button onclick="generar()">Generar etiqueta</button>
+
+<div id="resultado"></div>
+
+<button class="print" onclick="window.print()">Imprimir</button>
+
+<script>
+
+function generar(){
+
+let pack=document.getElementById("pack").value;
+let sabores=document.querySelectorAll(".sabor");
+let resultado="<table>";
+
+let columnas=3;
+let total=pack;
+
+for(let i=0;i<total;i++){
+
+if(i%columnas==0) resultado+="<tr>";
+
+resultado+="<td>"+sabores[i%6].value+"</td>";
+
+if(i%columnas==2) resultado+="</tr>";
+
+}
+
+resultado+="</table>";
+
+document.getElementById("resultado").innerHTML=resultado;
+
+}
+
+</script>
+
+</body>
+</html>
